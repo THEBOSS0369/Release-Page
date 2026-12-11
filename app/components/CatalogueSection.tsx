@@ -1,4 +1,5 @@
 import { BrushBlock } from "./Textures";
+import { Reveal } from "./Reveal";
 
 interface CatalogueItem {
   code: string;
@@ -69,57 +70,58 @@ export function CatalogueSection() {
 
       <div className="relative z-10 w-full px-6 md:px-10">
         {/* Stacked Pink Brush Header */}
-        <div className="flex flex-col items-center justify-center mb-10 md:mb-14">
-          <BrushBlock variant={3} className="px-7 sm:px-9 py-0.5">
-            <h2 className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em]">
-              LATEST
-            </h2>
-          </BrushBlock>
-          <BrushBlock variant={1} className="px-8 sm:px-12 py-0.5 -mt-1">
-            <span className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em] block">
-              CATALOGUE
-            </span>
-          </BrushBlock>
-        </div>
+        <Reveal>
+          <div className="flex flex-col items-center justify-center mb-10 md:mb-14">
+            <BrushBlock variant={3} className="px-7 sm:px-9 py-0.5">
+              <h2 className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em]">
+                LATEST
+              </h2>
+            </BrushBlock>
+            <BrushBlock variant={1} className="px-8 sm:px-12 py-0.5 -mt-1">
+              <span className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em] block">
+                CATALOGUE
+              </span>
+            </BrushBlock>
+          </div>
+        </Reveal>
 
-        {/* 3-Card Brutalist Pink Grid */}
+        {/* Brutalist Pink Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-          {CATALOGUE_ITEMS.map((item) => (
-            <article
-              key={item.code}
-              className="relative bg-[#ef5582] text-[#0a0a0a] min-h-[340px] md:min-h-[385px] p-6 md:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              {/* 4 Corner Registration Marks */}
-              <span className="absolute top-2.5 left-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
-              <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
-              <span className="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
-              <span className="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
+          {CATALOGUE_ITEMS.map((item, idx) => (
+            <Reveal key={item.code} delay={(idx % 3) * 110} className="h-full">
+              <article className="relative h-full bg-[#ef5582] text-[#0a0a0a] min-h-[340px] md:min-h-[385px] p-6 md:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+                {/* 4 Corner Registration Marks */}
+                <span className="absolute top-2.5 left-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
+                <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
+                <span className="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
+                <span className="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 bg-[#0a0a0a]" aria-hidden="true" />
 
-              {/* Top Row: Catalogue Code & Artist */}
-              <div className="flex items-center justify-between pt-2">
-                <span className="metal-mania-regular text-xl md:text-3xl tracking-[0.03em]">
-                  {item.code}
-                </span>
-                <span className="metal-mania-regular text-md tracking-[0.08em] uppercase">
-                  {item.artist}
-                </span>
-              </div>
-
-              {/* Bottom Content */}
-              <div className="mt-auto pt-12 pb-2">
-                <h3 className="metal-mania-regular uppercase text-[20px] lg:text-[28px] leading-[1.18] tracking-[0.02em] mb-4">
-                  <span className="flex justify-between w-full gap-1">
-                    {item.line1Words.map((word) => (
-                      <span key={word}>{word}</span>
-                    ))}
+                {/* Top Row: Catalogue Code & Artist */}
+                <div className="flex items-center justify-between pt-2">
+                  <span className="metal-mania-regular text-xl md:text-3xl tracking-[0.03em]">
+                    {item.code}
                   </span>
-                  <span className="block">{item.line2}</span>
-                </h3>
-                <p className="font-sans text-[10.5px] md:text-[12px] leading-[1.38] text-[#0a0a0a]/90 font-medium">
-                  {item.description}
-                </p>
-              </div>
-            </article>
+                  <span className="metal-mania-regular text-md tracking-[0.08em] uppercase">
+                    {item.artist}
+                  </span>
+                </div>
+
+                {/* Bottom Content */}
+                <div className="mt-auto pt-12 pb-2">
+                  <h3 className="metal-mania-regular uppercase text-[20px] lg:text-[28px] leading-[1.18] tracking-[0.02em] mb-4">
+                    <span className="flex justify-between w-full gap-1">
+                      {item.line1Words.map((word) => (
+                        <span key={word}>{word}</span>
+                      ))}
+                    </span>
+                    <span className="block">{item.line2}</span>
+                  </h3>
+                  <p className="font-sans text-[10.5px] md:text-[12px] leading-[1.38] text-[#0a0a0a]/90 font-medium">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

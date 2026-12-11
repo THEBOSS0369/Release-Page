@@ -106,3 +106,57 @@ body {
 .animate-music-beat {
   animation: music-beat 0.9s ease-in-out infinite;
 }
+
+/* Apple-style smooth entrance animations */
+@keyframes hero-settle {
+  from {
+    opacity: 0.3;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-up-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nav-fade-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-settle {
+  animation: hero-settle 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+  animation: fade-up-enter 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-nav-enter {
+  animation: nav-fade-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-settle,
+  .animate-fade-up,
+  .animate-nav-enter {
+    animation: none !important;
+  }
+}

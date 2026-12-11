@@ -14,7 +14,7 @@ export function HeroSection() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-center animate-hero-settle"
       />
 
       {/* Subtle distressed film grain overlay */}
@@ -23,7 +23,10 @@ export function HeroSection() {
       {/* Bottom Row: Pink Brutalist Card & Checkerboard Mark */}
       <div className="relative z-20 w-full px-6 md:px-10 pb-6 md:pb-9 flex items-end justify-between gap-6">
         {/* Bottom-Left Pink Box with Distressed Black Frame */}
-        <div className="relative w-full max-w-[330px] sm:max-w-[360px] md:max-w-[385px] min-h-[250px] md:min-h-[285px] bg-[#ef5582] text-[#0a0a0a] p-5 md:p-6 flex flex-col justify-between shadow-[0_0_0_2px_#0a0a0a]">
+        <div
+          className="animate-fade-up relative w-full max-w-[330px] sm:max-w-[360px] md:max-w-[385px] min-h-[250px] md:min-h-[285px] bg-[#ef5582] text-[#0a0a0a] p-5 md:p-6 flex flex-col justify-between shadow-[0_0_0_2px_#0a0a0a]"
+          style={{ animationDelay: "180ms" }}
+        >
           {/* Inner distressed ink frame border */}
           <svg
             viewBox="0 0 400 300"
@@ -64,7 +67,7 @@ export function HeroSection() {
         </div>
 
         {/* Bottom-Right Pixel Mark */}
-        <div className="shrink-0 pb-1">
+        <div className="animate-fade-up shrink-0 pb-1" style={{ animationDelay: "320ms" }}>
           <CheckerMark className="w-14 h-10 md:w-16 md:h-12" />
         </div>
       </div>

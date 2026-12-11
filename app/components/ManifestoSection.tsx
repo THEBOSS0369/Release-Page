@@ -5,6 +5,7 @@ import {
   ExploreReleasesButton,
   GreekWatermark,
 } from "./Textures";
+import { Reveal } from "./Reveal";
 
 interface LeafShape {
   d: string;
@@ -255,33 +256,35 @@ export function ManifestoSection() {
 
       <div className="relative z-10 w-full px-6 md:px-10">
         {/* Top-Left Redacted Headline */}
-        <h2 className="flex flex-col gap-2 sm:gap-3 mb-12 md:mb-16">
-          <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 metal-mania-regular text-[#ef5582] text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.08] uppercase">
-            <span>WE DO</span>
-            <BrushBlock
-              variant={0}
-              className="w-20 sm:w-28 lg:w-32 h-8 sm:h-11 lg:h-13"
-            />
-            <span>NOT RELEASE</span>
-          </span>
-          <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 metal-mania-regular text-[#ef5582] text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.08] uppercase">
-            <BrushBlock
-              variant={1}
-              className="w-28 sm:w-36 lg:w-44 h-8 sm:h-11 lg:h-13"
-            />
-            <span>MUSIC TO</span>
-            <BrushBlock
-              variant={2}
-              className="w-10 sm:w-12 lg:w-14 h-8 sm:h-11 lg:h-13"
-            />
-            <span>FILL A SCHEDULE.</span>
-          </span>
-        </h2>
+        <Reveal>
+          <h2 className="flex flex-col gap-2 sm:gap-3 mb-12 md:mb-16">
+            <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 metal-mania-regular text-[#ef5582] text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.08] uppercase">
+              <span>WE DO</span>
+              <BrushBlock
+                variant={0}
+                className="w-20 sm:w-28 lg:w-32 h-8 sm:h-11 lg:h-13"
+              />
+              <span>NOT RELEASE</span>
+            </span>
+            <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 metal-mania-regular text-[#ef5582] text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.08] uppercase">
+              <BrushBlock
+                variant={1}
+                className="w-28 sm:w-36 lg:w-44 h-8 sm:h-11 lg:h-13"
+              />
+              <span>MUSIC TO</span>
+              <BrushBlock
+                variant={2}
+                className="w-10 sm:w-12 lg:w-14 h-8 sm:h-11 lg:h-13"
+              />
+              <span>FILL A SCHEDULE.</span>
+            </span>
+          </h2>
+        </Reveal>
 
         {/* Main Asymmetric Grid */}
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-10">
           {/* Left Column: Statement overlapping top of Label_Two */}
-          <div className="w-full lg:w-[41%] flex flex-col">
+          <Reveal delay={100} className="w-full lg:w-[41%] flex flex-col">
             <p className="relative z-20 metal-mania-regular uppercase text-sm sm:text-[15px] md:text-[16px] leading-[1.35] tracking-[0.02em] text-white max-w-[445px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
               SOUND, ARTWORK, TYPOGRAPHY, PHOTOGRAPHY, MOTION, AND PHYSICAL
               FORMAT ARE DEVELOPED AS ONE CONNECTED SYSTEM. NOTHING EXISTS ONLY
@@ -298,10 +301,10 @@ export function ManifestoSection() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Label_One card + Notes & CTA */}
-          <div className="w-full lg:w-[54%] lg:-mt-4 flex flex-col">
+          <Reveal delay={200} className="w-full lg:w-[54%] lg:-mt-4 flex flex-col">
             <div className="relative w-full aspect-[1590/989] overflow-hidden">
               <Image
                 src="/media/Label_One.webp"
@@ -332,7 +335,7 @@ export function ManifestoSection() {
                 <ExploreReleasesButton />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
