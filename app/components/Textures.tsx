@@ -84,7 +84,7 @@ export function GreekWatermark({ rows = 3 }: { rows?: number }) {
       {GREEK_ROWS.slice(0, rows).map((row, idx) => (
         <div
           key={idx}
-          className="whitespace-nowrap font-sans font-light tracking-[0.22em] text-[88px] sm:text-[120px] md:text-[156px] leading-none text-white/[0.028] -mx-6"
+          className="whitespace-nowrap font-sans font-light tracking-[0.22em] text-[88px] sm:text-[120px] md:text-[156px] leading-none text-white/[0.013] -mx-6"
         >
           {row}
         </div>
