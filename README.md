@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![MONOLITH — Records Built To Leave A Mark](./public/media/hero.webp)
+
+# MONOLITH — Release Landing Page
+
+A brutalist music label landing page built with **Next.js 16**, **React 19**, and **Tailwind CSS v4**, featuring distressed dry brush textures, scroll triggered fade animations and an embedded **Listening Room** audio stream.
+
+---
+
+## What It Does
+
+- **Persistent Navigation (`Navbar`)**: Fixed top navigation bar (`ABOUT`, `RELEASES`, `EVENT`, `ARCHIVE`) visible across every section.
+- **Hero (`HeroSection`)**: Full-bleed `hero.webp` backdrop, distressed `#ef5582` headline card (*RECORDS BUILT TO LEAVE A MARK.*), and checkerboard pixel mark.
+- **Latest Release (`LatestReleaseSection`)**: Featured `MNLTH-012` release breakdown with SVG dry-brush redaction blocks (`BrushBlock`), `Album.webp` artwork, and `ARTIST *BY VANTA` checkerboard strips.
+- **Latest Catalogue (`CatalogueSection`)**: Six brutalist `#ef5582` release cards (`— T.12`, `— T.11`, `— T.10`, `— T.01`, `— T.02`, `— T.03`) in a 3-column desktop grid, with an animated `SHOW MORE` / `SHOW LESS` toggle on mobile.
+- **Manifesto (`ManifestoSection`)**: Asymmetric editorial layout pairing `Label_One.webp` and `Label_Two.webp` with distressed brush typography and an etched botanical SVG illustration.
+- **Listening Room (`ListeningRoomSection` & `ListeningRoomPlayer`)**: Embedded YouTube IFrame audio player (`BOTIIw76qiE`) with play/pause, interactive progress scrubbing, animated equalizer bars, mute toggle, and a persistent floating corner music toggle button synced across all viewports.
+- **CTA & Footer (`CtaFooterSection`)**: Full-bleed `CTA.webp` closing banner (*STEP INTO THE NOISE.*) with navigation links.
+- **Animations & Theme**: Smooth entrance and `IntersectionObserver` scroll-reveal transitions (`Reveal`), Google Fonts (`Inter`, `Metal Mania`, `Philosopher`), and `Dawg.webp` configured as the site favicon.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Other Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Start the production server after building |
+| `npm run lint` | Run ESLint checks |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/
+├── components/
+│   ├── CatalogueSection.tsx
+│   ├── CtaFooterSection.tsx
+│   ├── HeroSection.tsx
+│   ├── LatestReleaseSection.tsx
+│   ├── ListeningRoomPlayer.tsx
+│   ├── ListeningRoomSection.tsx
+│   ├── ManifestoSection.tsx
+│   ├── Navbar.tsx
+│   ├── Reveal.tsx
+│   └── Textures.tsx
+├── globals.css
+├── layout.tsx
+└── page.tsx
+public/
+└── media/
+    ├── Album.webp
+    ├── CTA.webp
+    ├── Dawg.webp
+    ├── Label_One.webp
+    ├── Label_Two.webp
+    ├── Player_Two.webp
+    └── hero.webp
+```
