@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #060606;
+  --foreground: #ffffff;
+  --accent-pink: #ef5582;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pink-accent: var(--accent-pink);
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-display: var(--font-metal-mania), "Metal Mania", system-ui;
+  --font-philosopher: var(--font-philosopher), "Philosopher", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #060606;
+  color: #ffffff;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Requested Google Font utility classes */
+.philosopher-regular {
+  font-family: var(--font-philosopher), "Philosopher", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.philosopher-bold {
+  font-family: var(--font-philosopher), "Philosopher", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.philosopher-regular-italic {
+  font-family: var(--font-philosopher), "Philosopher", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.philosopher-bold-italic {
+  font-family: var(--font-philosopher), "Philosopher", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.metal-mania-regular {
+  font-family: var(--font-metal-mania), "Metal Mania", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Subtle distressed noise film overlay */
+.grunge-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* Faint dark-magenta checkerboard strip used in Latest Release */
+.checker-pink-fade-right {
+  background-image:
+    linear-gradient(to right, rgba(6, 6, 6, 0) 0%, rgba(6, 6, 6, 1) 100%),
+    repeating-conic-gradient(
+      rgba(239, 85, 130, 0.42) 0% 25%,
+      #060606 0% 50%
+    );
+  background-size: 100% 100%, 44px 44px;
+}
+
+.checker-pink-fade-left {
+  background-image:
+    linear-gradient(to left, rgba(6, 6, 6, 0) 0%, rgba(6, 6, 6, 1) 100%),
+    repeating-conic-gradient(
+      rgba(239, 85, 130, 0.42) 0% 25%,
+      #060606 0% 50%
+    );
+  background-size: 100% 100%, 44px 44px;
 }
