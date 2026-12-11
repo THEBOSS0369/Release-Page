@@ -90,6 +90,7 @@ export function ListeningRoomPlayer() {
   const ytHostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const userPausedRef = useRef(false);
+  const userInteractedRef = useRef(false);
   const awaitingGestureRef = useRef(false);
 
   const [isReady, setIsReady] = useState(false);
@@ -103,12 +104,14 @@ export function ListeningRoomPlayer() {
   const engageAudioFromGesture = useCallback(() => {
     const player = playerRef.current;
     if (!player || userPausedRef.current || !awaitingGestureRef.current) return;
+    userInteractedRef.current = true;
     awaitingGestureRef.current = false;
     setNeedsInteraction(false);
     setIsMuted(false);
     player.unMute();
     player.setVolume(80);
     player.playVideo();
+    setIsPlaying(true);
   }, []);
 
   useEffect(() => {
@@ -125,7 +128,7 @@ export function ListeningRoomPlayer() {
         width: 200,
         height: 200,
         playerVars: {
-          autoplay: 1,
+          autoplay: 0,
           controls: 0,
           disablekb: 1,
           loop: 1,
@@ -146,22 +149,25 @@ export function ListeningRoomPlayer() {
             const title = player.getVideoData?.()?.title;
             if (title) setTrackTitle(title);
 
-            // Try unmuted autoplay first; if blocked by browser policy, spin muted and unlock on first gesture
+            // Attempt unmuted autoplay; if browser policy blocks it, stay cleanly paused until first gesture
             player.unMute();
             player.setVolume(80);
             player.playVideo();
 
             autoplayCheckTimer = setTimeout(() => {
-              if (cancelled || userPausedRef.current) return;
+              if (cancelled || userPausedRef.current || userInteractedRef.current) return;
               const state = player.getPlayerState();
-              if (state !== 1 && state !== 3) {
+              const muted = player.isMuted();
+              if ((state !== 1 && state !== 3) || muted) {
                 awaitingGestureRef.current = true;
                 setNeedsInteraction(true);
-                setIsMuted(true);
-                player.mute();
-                player.playVideo();
+                setIsPlaying(false);
+                setIsMuted(false);
+                player.pauseVideo();
+                player.seekTo(0, true);
+                player.unMute();
               }
-            }, 600);
+            }, 650);
           },
           onStateChange: (event) => {
             if (cancelled) return;
@@ -211,7 +217,11 @@ export function ListeningRoomPlayer() {
       }
     }
 
-    const handleFirstGesture = () => engageAudioFromGesture();
+    const handleFirstGesture = (event: Event) => {
+      const target = event.target as Element | null;
+      if (target?.closest?.('[data-player-control="true"]')) return;
+      engageAudioFromGesture();
+    };
     window.addEventListener("pointerdown", handleFirstGesture, { passive: true });
     window.addEventListener("keydown", handleFirstGesture, { passive: true });
 
@@ -242,6 +252,7 @@ export function ListeningRoomPlayer() {
     const player = playerRef.current;
     if (!player) return;
 
+    userInteractedRef.current = true;
     if (isPlaying && !needsInteraction) {
       userPausedRef.current = true;
       player.pauseVideo();
@@ -316,6 +327,7 @@ export function ListeningRoomPlayer() {
         {/* Square Play / Pause Button */}
         <button
           type="button"
+          data-player-control="true"
           onClick={togglePlay}
           disabled={!isReady}
           aria-label={showAsPlaying ? "Pause audio" : "Play audio"}
@@ -335,7 +347,7 @@ export function ListeningRoomPlayer() {
                 aria-hidden="true"
               />
               <span className="truncate metal-mania-regular text-xs sm:text-[13px] tracking-[0.06em] text-white uppercase">
-                {needsInteraction ? "TAP PLAY / PAGE TO UNMUTE STREAM" : trackTitle}
+                {needsInteraction ? "TAP PLAY OR PAGE TO START STREAM" : trackTitle}
               </span>
             </div>
 
@@ -348,6 +360,7 @@ export function ListeningRoomPlayer() {
             {/* Scrubber Track */}
             <div
               role="slider"
+              data-player-control="true"
               tabIndex={0}
               aria-label="Audio progress"
               aria-valuemin={0}
@@ -384,6 +397,7 @@ export function ListeningRoomPlayer() {
         {/* Mute / Unmute Toggle */}
         <button
           type="button"
+          data-player-control="true"
           onClick={toggleMute}
           aria-label={isMuted ? "Unmute audio" : "Mute audio"}
           className="shrink-0 px-2.5 h-10 border border-[#ef5582]/35 hover:border-[#ef5582] text-[#ef5582] hover:text-white text-[9.5px] font-semibold tracking-[0.12em] uppercase flex items-center gap-1.5 transition-colors cursor-pointer"
@@ -408,6 +422,7 @@ export function ListeningRoomPlayer() {
         ? createPortal(
             <button
               type="button"
+              data-player-control="true"
               onClick={togglePlay}
               disabled={!isReady}
               aria-label={showAsPlaying ? "Pause music" : "Resume music"}
