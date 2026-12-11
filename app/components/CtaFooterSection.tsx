@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ExploreReleasesButton } from "./Textures";
+import { Reveal } from "./Reveal";
 
 const FOOTER_LINKS = [
   { label: "ABOUT", href: "#hero" },
@@ -46,7 +47,10 @@ export function CtaFooterSection() {
       <div className="relative z-20 pt-24 md:pt-36" />
 
       {/* Center CTA Block */}
-      <div className="relative z-20 flex flex-col items-center justify-center px-6 text-center my-auto pt-12 md:pt-20">
+      <Reveal
+        delay={80}
+        className="relative z-20 flex flex-col items-center justify-center px-6 text-center my-auto pt-12 md:pt-20"
+      >
         <h2 className="metal-mania-regular uppercase text-4xl sm:text-5xl md:text-[64px] leading-[1.02] tracking-[0.03em] text-white">
           STEP INTO THE NOISE.
         </h2>
@@ -57,37 +61,39 @@ export function CtaFooterSection() {
         </p>
 
         <ExploreReleasesButton className="mt-6" />
-      </div>
+      </Reveal>
 
       {/* Bottom Footer */}
-      <footer className="relative z-20 w-full px-6 md:px-10 pt-16 pb-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <p className="metal-mania-regular text-[11px] md:text-xs leading-[1.3] tracking-[0.05em] text-white uppercase text-center md:text-left">
-          A BRUTALIST MUSIC
-          <br />
-          LABEL IDENTITY
-        </p>
+      <Reveal delay={180} y={18} className="relative z-20 w-full">
+        <footer className="w-full px-6 md:px-10 pt-16 pb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="metal-mania-regular text-[11px] md:text-xs leading-[1.3] tracking-[0.05em] text-white uppercase text-center md:text-left">
+            A BRUTALIST MUSIC
+            <br />
+            LABEL IDENTITY
+          </p>
 
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 md:gap-9"
-        >
-          {FOOTER_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="metal-mania-regular text-[11px] md:text-xs tracking-[0.08em] text-white hover:text-[#ef5582] transition-colors uppercase"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 md:gap-9"
+          >
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="metal-mania-regular text-[11px] md:text-xs tracking-[0.08em] text-white hover:text-[#ef5582] transition-colors uppercase"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-        <p className="metal-mania-regular text-[11px] md:text-xs leading-[1.3] tracking-[0.05em] text-white uppercase text-center md:text-right">
-          BUILT FROM DISTORTION, AND
-          <br />
-          CONTROLLED CHAOS.
-        </p>
-      </footer>
+          <p className="metal-mania-regular text-[11px] md:text-xs leading-[1.3] tracking-[0.05em] text-white uppercase text-center md:text-right">
+            BUILT FROM DISTORTION, AND
+            <br />
+            CONTROLLED CHAOS.
+          </p>
+        </footer>
+      </Reveal>
     </section>
   );
 }

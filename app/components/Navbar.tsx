@@ -3,7 +3,7 @@ const NAV_LINK_CLASS =
 
 export function Navbar() {
   return (
-    <header className="fixed top-0 inset-x-0 z-40 w-full px-6 md:px-10 pt-6 md:pt-7 pb-4 flex items-center justify-between bg-gradient-to-b from-[#060606]/85 via-[#060606]/40 to-transparent pointer-events-none">
+    <header className="animate-nav-enter fixed top-0 inset-x-0 z-40 w-full px-6 md:px-10 pt-6 md:pt-7 pb-4 flex items-center justify-between bg-gradient-to-b from-[#060606]/85 via-[#060606]/40 to-transparent pointer-events-none">
       <nav
         aria-label="Primary left navigation"
         className="pointer-events-auto flex items-center gap-6 md:gap-8"

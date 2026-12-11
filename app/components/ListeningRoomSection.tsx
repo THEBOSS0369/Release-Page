@@ -1,5 +1,6 @@
 import { GreekWatermark } from "./Textures";
 import { ListeningRoomPlayer } from "./ListeningRoomPlayer";
+import { Reveal } from "./Reveal";
 
 export function ListeningRoomSection() {
   return (
@@ -12,12 +13,15 @@ export function ListeningRoomSection() {
 
       <div className="relative w-full px-6 md:px-10">
         {/* Top-Left Title */}
-        <h2 className="metal-mania-regular text-4xl sm:text-[42px] md:text-[46px] leading-none text-[#ef5582] uppercase tracking-[0.03em] mb-10 md:mb-12">
-          LISTENING ROOM
-        </h2>
+        <Reveal>
+          <h2 className="metal-mania-regular text-4xl sm:text-[42px] md:text-[46px] leading-none text-[#ef5582] uppercase tracking-[0.03em] mb-10 md:mb-12">
+            LISTENING ROOM
+          </h2>
+        </Reveal>
 
-        {/* Main 3-Part Composition */}
-        <div className="relative flex flex-col lg:flex-row items-start lg:items-stretch justify-between gap-8 lg:gap-0">
+        {/* Main 3-Part Composition (kept in one Reveal so mix-blend-difference blends cleanly) */}
+        <Reveal delay={120}>
+          <div className="relative flex flex-col lg:flex-row items-start lg:items-stretch justify-between gap-8 lg:gap-0">
           {/* Left Overlapping Statement */}
           <div className="relative z-20 pointer-events-none w-full lg:w-[36%] lg:mr-[-10%] lg:self-center flex items-center lg:py-16">
             <p className="metal-mania-regular uppercase text-base sm:text-lg md:text-[19px] leading-[1.3] tracking-[0.02em] text-white mix-blend-difference">
@@ -55,7 +59,8 @@ export function ListeningRoomSection() {
               </p>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
