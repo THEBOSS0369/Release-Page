@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   title: "MONOLITH — Records Built To Leave A Mark",
   description:
     "Explore a catalogue of heavy sound, fractured emotion, and atmospheric pressure — released through the world of Monolith.",
+  icons: {
+    icon: [{ url: "/media/Dawg.webp", type: "image/webp" }],
+    shortcut: "/media/Dawg.webp",
+    apple: "/media/Dawg.webp",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
