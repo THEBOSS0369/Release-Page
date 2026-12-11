@@ -138,3 +138,24 @@ export function GreekWatermark({ rows = 3 }: { rows?: number }) {
     </div>
   );
 }
+
+/**
+ * Shared light brutalist CTA button with pink indicator dot.
+ */
+export function ExploreReleasesButton({
+  href = "#catalogue",
+  className = "",
+}: {
+  href?: string;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      className={`inline-flex items-center gap-2.5 bg-[#e6e6e6] hover:bg-white text-[#111111] px-5 py-2.5 text-[10.5px] font-semibold tracking-[0.08em] uppercase transition-colors ${className}`}
+    >
+      <span className="w-2 h-2 rounded-full bg-[#ef5582]" aria-hidden="true" />
+      <span>EXPLORE RELEASES</span>
+    </a>
+  );
+}
