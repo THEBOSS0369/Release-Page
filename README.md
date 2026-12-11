@@ -15,6 +15,7 @@ A brutalist music label landing page built with **Next.js 16**, **React 19**, an
 - **Manifesto (`ManifestoSection`)**: Asymmetric editorial layout pairing `Label_One.webp` and `Label_Two.webp` with distressed brush typography and an etched botanical SVG illustration.
 - **Listening Room (`ListeningRoomSection` & `ListeningRoomPlayer`)**: Embedded YouTube IFrame audio player (`BOTIIw76qiE`) with play/pause, interactive progress scrubbing, animated equalizer bars, mute toggle, and a persistent floating corner music toggle button synced across all viewports.
 - **CTA & Footer (`CtaFooterSection`)**: Full-bleed `CTA.webp` closing banner (*STEP INTO THE NOISE.*) with navigation links.
+- **Custom 404 Page (`not-found.tsx`)**: Branded Monolith not-found route using `hero.webp` as the backdrop, a distressed brush `404` badge, *PAGE NOT FOUND* message, and a `BACK TO HOME` button.
 - **Animations & Theme**: Smooth entrance and `IntersectionObserver` scroll-reveal transitions (`Reveal`), Google Fonts (`Inter`, `Metal Mania`, `Philosopher`), and `Dawg.webp` configured as the site favicon.
 
 ---
@@ -66,6 +67,7 @@ app/
 │   └── Textures.tsx
 ├── globals.css
 ├── layout.tsx
+├── not-found.tsx
 └── page.tsx
 public/
 └── media/
