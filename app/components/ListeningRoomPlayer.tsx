@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import playerImage from "../../public/media/Player.webp";
+import playerImage from "../../public/media/Player_Two.webp";
 
 const YOUTUBE_VIDEO_ID = "BOTIIw76qiE";
 const EQ_DELAYS = [0, 0.25, 0.1, 0.4, 0.15, 0.35, 0.05, 0.3, 0.2, 0.45, 0.12, 0.28];
@@ -295,36 +295,15 @@ export function ListeningRoomPlayer() {
         <div ref={ytHostRef} />
       </div>
 
-      {/* Center Eye Artwork with Interactive Pupil Trigger */}
-      <div className="relative aspect-[1457/1079] w-full overflow-hidden group">
+      {/* Center Eye Artwork */}
+      <div className="relative aspect-[1457/1079] w-full overflow-hidden">
         <Image
           src={playerImage}
-          alt="Monolith Listening Room graphic eye with checkerboard mark"
+          alt="Monolith Listening Room graphic eye"
           fill
           sizes="(max-width: 1024px) 100vw, 46vw"
           className="object-cover"
         />
-
-        {/* Interactive center pupil button */}
-        <button
-          type="button"
-          onClick={togglePlay}
-          aria-label={showAsPlaying ? "Pause transmission" : "Play transmission"}
-          className="absolute inset-0 flex items-center justify-center cursor-pointer focus:outline-none"
-        >
-          <span
-            className={`relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full text-[#ef5582] transition-all duration-300 ${
-              showAsPlaying
-                ? "ring-1 ring-[#ef5582]/70 shadow-[0_0_24px_rgba(239,85,130,0.35)]"
-                : "ring-1 ring-[#ef5582]/35 group-hover:ring-[#ef5582]/80"
-            }`}
-          >
-            <PlayPauseIcon
-              playing={showAsPlaying}
-              className="w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-200 group-hover:scale-110"
-            />
-          </span>
-        </button>
       </div>
 
       {/* Brutalist Transmission Control Deck docked flush beneath Player.webp */}
