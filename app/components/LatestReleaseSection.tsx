@@ -96,7 +96,7 @@ export function LatestReleaseSection() {
             className="checker-pink-fade-right absolute inset-y-0 left-0 w-72 sm:w-80 pointer-events-none"
             aria-hidden="true"
           />
-          <p className="relative z-10 metal-mania-regular text-xl md:text-2xl tracking-[0.04em] text-white uppercase">
+          <p className="relative z-10 metal-mania-regular text-xl md:text-3xl tracking-[0.04em] text-white uppercase">
             ARTIST *BY VANTA
           </p>
         </div>
