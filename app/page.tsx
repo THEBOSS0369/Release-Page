@@ -1,6 +1,7 @@
 import { HeroSection } from "./components/HeroSection";
 import { LatestReleaseSection } from "./components/LatestReleaseSection";
 import { CatalogueSection } from "./components/CatalogueSection";
+import { ManifestoSection } from "./components/ManifestoSection";
 import { ListeningRoomSection } from "./components/ListeningRoomSection";
 import { CtaFooterSection } from "./components/CtaFooterSection";
 
@@ -10,6 +11,7 @@ export default function Home() {
       <HeroSection />
       <LatestReleaseSection />
       <CatalogueSection />
+      <ManifestoSection />
       <ListeningRoomSection />
       <CtaFooterSection />
     </main>

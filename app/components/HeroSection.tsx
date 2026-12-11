@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { CheckerMark } from "./Textures";
 
+const NAV_LINK_CLASS =
+  "metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white underline underline-offset-4 decoration-1 hover:no-underline uppercase";
+
 export function HeroSection() {
   return (
     <section
@@ -23,31 +26,19 @@ export function HeroSection() {
       {/* Top Navigation */}
       <header className="relative z-20 w-full px-6 md:px-10 pt-6 md:pt-7 flex items-center justify-between">
         <nav aria-label="Primary left navigation" className="flex items-center gap-6 md:gap-8">
-          <a
-            href="#latest-release"
-            className="metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white hover:text-[#ef5582] transition-colors uppercase"
-          >
+          <a href="#latest-release" className={NAV_LINK_CLASS}>
             ABOUT
           </a>
-          <a
-            href="#catalogue"
-            className="metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white hover:text-[#ef5582] transition-colors uppercase"
-          >
+          <a href="#catalogue" className={NAV_LINK_CLASS}>
             RELEASES
           </a>
         </nav>
 
         <nav aria-label="Primary right navigation" className="flex items-center gap-6 md:gap-8">
-          <a
-            href="#listening-room"
-            className="metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white hover:text-[#ef5582] transition-colors uppercase"
-          >
+          <a href="#listening-room" className={NAV_LINK_CLASS}>
             EVENT
           </a>
-          <a
-            href="#cta"
-            className="metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white hover:text-[#ef5582] transition-colors uppercase"
-          >
+          <a href="#cta" className={NAV_LINK_CLASS}>
             ARCHIVE
           </a>
         </nav>
@@ -76,7 +67,7 @@ export function HeroSection() {
           </svg>
 
           {/* Headline: justified per row */}
-          <h1 className="relative z-10 metal-mania-regular uppercase text-[#0a0a0a] text-[24px] sm:text-[26px] md:text-[28px] leading-[1.18] tracking-[0.03em] pt-1">
+          <h1 className="relative z-10 metal-mania-regular uppercase text-[#0a0a0a] text-[24px] sm:text-[26px] md:text-[30px] leading-[1.18] tracking-[0.03em] pt-1">
             <span className="flex justify-between w-full">
               <span>RECORDS</span>
               <span>BUILT</span>
@@ -90,7 +81,7 @@ export function HeroSection() {
           </h1>
 
           {/* Bottom Description */}
-          <p className="relative z-10 font-sans text-[11px] md:text-[11.5px] leading-[1.38] text-[#0a0a0a] max-w-[265px] font-medium">
+          <p className="relative z-10 font-sans text-[11px] md:text-[11.7px] leading-[1.38] text-[#0a0a0a] max-w-[265px] font-medium">
             Explore a catalogue of heavy sound, fractured emotion, and
             atmospheric pressure — released through the world of Monolith.
           </p>

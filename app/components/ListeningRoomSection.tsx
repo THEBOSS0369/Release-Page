@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { GreekWatermark } from "./Textures";
+import { ListeningRoomPlayer } from "./ListeningRoomPlayer";
 
 export function ListeningRoomSection() {
   return (
@@ -19,7 +19,7 @@ export function ListeningRoomSection() {
         {/* Main 3-Part Composition */}
         <div className="relative flex flex-col lg:flex-row items-start lg:items-stretch justify-between gap-8 lg:gap-0">
           {/* Left Overlapping Statement */}
-          <div className="relative z-20 w-full lg:w-[36%] lg:mr-[-10%] flex items-center lg:py-16">
+          <div className="relative z-20 pointer-events-none w-full lg:w-[36%] lg:mr-[-10%] lg:self-center flex items-center lg:py-16">
             <p className="metal-mania-regular uppercase text-base sm:text-lg md:text-[19px] leading-[1.3] tracking-[0.02em] text-white mix-blend-difference">
               ENTER A CONTINUOUS STREAM OF MONOLITH RELEASES, UNRELEASED
               MATERIAL, ARTIST SELECTIONS, LIVE RECORDINGS, AND FRAGMENTS
@@ -27,17 +27,9 @@ export function ListeningRoomSection() {
             </p>
           </div>
 
-          {/* Center Artwork */}
+          {/* Center Artwork & Embedded Music Player */}
           <div className="relative z-10 w-full lg:w-[46%] mx-auto">
-            <div className="relative aspect-[1457/1079] w-full overflow-hidden">
-              <Image
-                src="/media/Player.webp"
-                alt="Monolith Listening Room graphic eye with checkerboard mark"
-                fill
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="object-cover"
-              />
-            </div>
+            <ListeningRoomPlayer />
           </div>
 
           {/* Right Side Metadata & Notes */}
