@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import playerImage from "../../public/media/Player_Two.webp";
+
+const emptySubscribe = () => () => {};
+const useIsClient = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
 
 const YOUTUBE_VIDEO_ID = "BOTIIw76qiE";
 const EQ_DELAYS = [0, 0.25, 0.1, 0.4, 0.15, 0.35, 0.05, 0.3, 0.2, 0.45, 0.12, 0.28];
@@ -82,6 +86,7 @@ function PlayPauseIcon({
 }
 
 export function ListeningRoomPlayer() {
+  const isClient = useIsClient();
   const ytHostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const userPausedRef = useRef(false);
@@ -397,6 +402,64 @@ export function ListeningRoomPlayer() {
           <span className="hidden sm:inline">{isMuted ? "MUTED" : "SOUND"}</span>
         </button>
       </div>
+
+      {/* Global Floating Corner Music Toggle (visible across all viewports) */}
+      {isClient
+        ? createPortal(
+            <button
+              type="button"
+              onClick={togglePlay}
+              disabled={!isReady}
+              aria-label={showAsPlaying ? "Pause music" : "Resume music"}
+              title={showAsPlaying ? "Pause music" : "Play music"}
+              className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#090909]/95 backdrop-blur-sm border flex items-center justify-center cursor-pointer transition-all duration-300 disabled:opacity-60 ${
+                showAsPlaying
+                  ? "border-[#ef5582] text-[#ef5582] shadow-[0_0_24px_rgba(239,85,130,0.45)]"
+                  : "border-[#ef5582]/45 text-[#ef5582]/75 hover:border-[#ef5582] hover:text-[#ef5582]"
+              }`}
+            >
+              {/* Rotating dashed inner ring when music is running */}
+              {showAsPlaying ? (
+                <svg
+                  viewBox="0 0 48 48"
+                  className="pointer-events-none absolute inset-1 w-[calc(100%-8px)] h-[calc(100%-8px)] animate-[spin_8s_linear_infinite]"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="22"
+                    fill="none"
+                    stroke="#ef5582"
+                    strokeOpacity="0.55"
+                    strokeWidth="1"
+                    strokeDasharray="4 4"
+                  />
+                </svg>
+              ) : null}
+
+              {/* Music Icon */}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`relative z-10 w-5 h-5 ${showAsPlaying ? "animate-music-beat" : ""}`}
+                aria-hidden="true"
+              >
+                <path d="M9 18V5l11-2v13" />
+                <circle cx="6" cy="18" r="2.5" fill="currentColor" stroke="none" />
+                <circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
+                {!showAsPlaying ? (
+                  <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" strokeWidth="1.8" />
+                ) : null}
+              </svg>
+            </button>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

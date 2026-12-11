@@ -93,3 +93,16 @@ body {
   transform-origin: bottom;
   animation: eq-pulse 0.9s ease-in-out infinite;
 }
+
+@keyframes music-beat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.06);
+  }
+}
+
+.animate-music-beat {
+  animation: music-beat 0.9s ease-in-out infinite;
+}
