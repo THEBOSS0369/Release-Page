@@ -33,6 +33,30 @@ const CATALOGUE_ITEMS: CatalogueItem[] = [
     description:
       "Industrial structures collide with distorted melodic fragments, revealing moments of movement, vulnerability, and unexpected life beneath a hardened surface.",
   },
+  {
+    code: "— T.01",
+    artist: "VARIOUS ARTISTS",
+    line1Words: ["THE", "FIRST", "IMPACT"],
+    line2: "ENTERED THE SYSTEM",
+    description:
+      "A foundational compilation documenting the earliest Monolith experiments through raw electronics, industrial rhythm, and unresolved noise.",
+  },
+  {
+    code: "— T.02",
+    artist: "SABLE",
+    line1Words: ["FAULT", "LINES", "BENEATH", "A"],
+    line2: "SILENT SURFACE",
+    description:
+      "Dark ambient structures and restrained distortion reveal the pressure building beneath an atmosphere that appears almost motionless.",
+  },
+  {
+    code: "— T.03",
+    artist: "VANTA",
+    line1Words: ["COLLAPSE", "BEGINS"],
+    line2: "FROM WITHIN",
+    description:
+      "Submerged percussion and fractured vocal signals trace a gradual internal breakdown where rhythm, memory, and identity lose their shape.",
+  },
 ];
 
 export function CatalogueSection() {

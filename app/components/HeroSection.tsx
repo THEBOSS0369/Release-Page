@@ -1,14 +1,11 @@
 import Image from "next/image";
 import { CheckerMark } from "./Textures";
 
-const NAV_LINK_CLASS =
-  "metal-mania-regular text-base md:text-lg tracking-[0.06em] text-white underline underline-offset-4 decoration-1 hover:no-underline uppercase";
-
 export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[92vh] lg:h-screen lg:min-h-[700px] overflow-hidden bg-[#060606] flex flex-col justify-between"
+      className="relative w-full min-h-[92vh] lg:h-screen lg:min-h-[700px] overflow-hidden bg-[#060606] flex flex-col justify-end"
     >
       {/* Full-bleed Hero Background */}
       <Image
@@ -22,27 +19,6 @@ export function HeroSection() {
 
       {/* Subtle distressed film grain overlay */}
       <div className="grunge-noise pointer-events-none absolute inset-0 opacity-50 mix-blend-screen" />
-
-      {/* Top Navigation */}
-      <header className="relative z-20 w-full px-6 md:px-10 pt-6 md:pt-7 flex items-center justify-between">
-        <nav aria-label="Primary left navigation" className="flex items-center gap-6 md:gap-8">
-          <a href="#latest-release" className={NAV_LINK_CLASS}>
-            ABOUT
-          </a>
-          <a href="#catalogue" className={NAV_LINK_CLASS}>
-            RELEASES
-          </a>
-        </nav>
-
-        <nav aria-label="Primary right navigation" className="flex items-center gap-6 md:gap-8">
-          <a href="#listening-room" className={NAV_LINK_CLASS}>
-            EVENT
-          </a>
-          <a href="#cta" className={NAV_LINK_CLASS}>
-            ARCHIVE
-          </a>
-        </nav>
-      </header>
 
       {/* Bottom Row: Pink Brutalist Card & Checkerboard Mark */}
       <div className="relative z-20 w-full px-6 md:px-10 pb-6 md:pb-9 flex items-end justify-between gap-6">
