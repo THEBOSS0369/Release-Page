@@ -47,12 +47,12 @@ export function CatalogueSection() {
         {/* Stacked Pink Brush Header */}
         <div className="flex flex-col items-center justify-center mb-10 md:mb-14">
           <BrushBlock variant={3} className="px-7 sm:px-9 py-0.5">
-            <h2 className="metal-mania-regular text-3xl sm:text-4xl md:text-[44px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em]">
+            <h2 className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em]">
               LATEST
             </h2>
           </BrushBlock>
           <BrushBlock variant={1} className="px-8 sm:px-12 py-0.5 -mt-1">
-            <span className="metal-mania-regular text-3xl sm:text-4xl md:text-[44px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em] block">
+            <span className="metal-mania-regular text-3xl sm:text-4xl md:text-[64px] leading-[1.05] text-[#0a0a0a] uppercase tracking-[0.04em] block">
               CATALOGUE
             </span>
           </BrushBlock>
@@ -73,25 +73,25 @@ export function CatalogueSection() {
 
               {/* Top Row: Catalogue Code & Artist */}
               <div className="flex items-center justify-between pt-2">
-                <span className="metal-mania-regular text-xl md:text-2xl tracking-[0.03em]">
+                <span className="metal-mania-regular text-xl md:text-3xl tracking-[0.03em]">
                   {item.code}
                 </span>
-                <span className="metal-mania-regular text-xs tracking-[0.08em] uppercase">
+                <span className="metal-mania-regular text-md tracking-[0.08em] uppercase">
                   {item.artist}
                 </span>
               </div>
 
               {/* Bottom Content */}
               <div className="mt-auto pt-12 pb-2">
-                <h3 className="metal-mania-regular uppercase text-[20px] lg:text-[22px] leading-[1.18] tracking-[0.02em] mb-4">
-                  <span className="flex justify-between w-full gap-2">
+                <h3 className="metal-mania-regular uppercase text-[20px] lg:text-[28px] leading-[1.18] tracking-[0.02em] mb-4">
+                  <span className="flex justify-between w-full gap-1">
                     {item.line1Words.map((word) => (
                       <span key={word}>{word}</span>
                     ))}
                   </span>
                   <span className="block">{item.line2}</span>
                 </h3>
-                <p className="font-sans text-[10.5px] md:text-[11px] leading-[1.38] text-[#0a0a0a]/90 font-medium">
+                <p className="font-sans text-[10.5px] md:text-[12px] leading-[1.38] text-[#0a0a0a]/90 font-medium">
                   {item.description}
                 </p>
               </div>

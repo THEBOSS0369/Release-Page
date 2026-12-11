@@ -76,7 +76,7 @@ export function HeroSection() {
           </svg>
 
           {/* Headline: justified per row */}
-          <h1 className="relative z-10 metal-mania-regular uppercase text-[#0a0a0a] text-[24px] sm:text-[26px] md:text-[28px] leading-[1.18] tracking-[0.03em] pt-1">
+          <h1 className="relative z-10 metal-mania-regular uppercase text-[#0a0a0a] text-[24px] sm:text-[26px] md:text-[30px] leading-[1.18] tracking-[0.03em] pt-1">
             <span className="flex justify-between w-full">
               <span>RECORDS</span>
               <span>BUILT</span>
@@ -90,7 +90,7 @@ export function HeroSection() {
           </h1>
 
           {/* Bottom Description */}
-          <p className="relative z-10 font-sans text-[11px] md:text-[11.5px] leading-[1.38] text-[#0a0a0a] max-w-[265px] font-medium">
+          <p className="relative z-10 font-sans text-[11px] md:text-[11.7px] leading-[1.38] text-[#0a0a0a] max-w-[265px] font-medium">
             Explore a catalogue of heavy sound, fractured emotion, and
             atmospheric pressure — released through the world of Monolith.
           </p>
